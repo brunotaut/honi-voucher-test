@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Honi Poke — £1 Bowl Voucher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FBF4E8;
+    --cream-deep: #F5E9D4;
+    --ink: #2A1810;
+    --ink-soft: #5C4438;
+    --coral: #E8552A;
+    --coral-deep: #C8431E;
+    --leaf: #2F5D3A;
+    --sun: #F2B339;
+    --line: rgba(42, 24, 16, 0.12);
+    --error: #B83214;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1200px 600px at 90% -10%, rgba(232, 85, 42, 0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(47, 93, 58, 0.10), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .stage {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px 48px;
+  }
+  .card {
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 36px 32px 32px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 24px 60px -28px rgba(42, 24, 16, 0.25),
+      0 8px 20px -12px rgba(42, 24, 16, 0.15);
+  }
+  @media (max-width: 480px) {
+    .card { padding: 28px 22px 26px; border-radius: 18px; }
+    .stage { padding: 16px 12px 32px; }
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .brand .mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--sun), var(--coral) 70%);
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,0.08); position: relative;
+  }
+  .brand .mark::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,0.7);
+  }
+  .brand .name { font-family: 'Fraunces', serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .brand .name span { color: var(--coral); }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px;
+    font-weight: 700; color: var(--coral); margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: clamp(28px, 5vw, 36px); line-height: 1.05;
+    letter-spacing: -0.02em; color: var(--ink); margin-bottom: 10px;
+  }
+  h1 em { font-style: italic; color: var(--coral); font-weight: 600; }
+  .lede { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 26px; }
+  form { display: grid; gap: 16px; }
+  .row { display: grid; gap: 16px; }
+  @media (min-width: 480px) { .row.two { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 6px; }
+  label { font-size: 12.5px; font-weight: 600; color: var(--ink); letter-spacing: 0.01em; }
+  label .req { color: var(--coral); margin-left: 2px; }
+  label .opt { color: var(--ink-soft); font-weight: 500; margin-left: 4px; }
+  input[type="text"], input[type="email"], input[type="date"] {
+    width: 100%; height: 48px; padding: 0 14px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font-family: inherit; font-size: 15px;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  input:hover { border-color: rgba(42, 24, 16, 0.25); }
+  input:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 4px rgba(232, 85, 42, 0.12); }
+  input::placeholder { color: rgba(92, 68, 56, 0.45); }
+  input[aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 4px rgba(184, 50, 20, 0.10); }
+  input[type="date"] { color: var(--ink); line-height: 48px; }
+  input[type="date"]:not(:focus):invalid,
+  input[type="date"]:not(:focus)[value=""] { color: rgba(92, 68, 56, 0.45); }
+  .err { font-size: 12px; color: var(--error); font-weight: 500; min-height: 0; transition: min-height .15s; }
+  .err:not(:empty) { min-height: 14px; }
+  .check {
+    display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start;
+    padding: 14px; border: 1.5px solid var(--line); border-radius: 12px;
+    background: var(--cream); cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .check:hover { border-color: rgba(42, 24, 16, 0.22); }
+  .check.invalid { border-color: var(--error); background: rgba(184, 50, 20, 0.04); }
+  .check input {
+    appearance: none; -webkit-appearance: none;
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 1.5px solid rgba(42, 24, 16, 0.35); background: #fff;
+    cursor: pointer; margin-top: 1px; position: relative; transition: all .15s ease;
+  }
+  .check input:checked { background: var(--coral); border-color: var(--coral); }
+  .check input:checked::after {
+    content: ""; position: absolute; left: 6px; top: 2px;
+    width: 6px; height: 11px; border: solid #fff;
+    border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .check span { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); user-select: none; }
+  .check span .req { color: var(--coral); }
+  button[type="submit"] {
+    margin-top: 6px; height: 54px; border-radius: 14px; border: none;
+    background: var(--ink); color: var(--cream);
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px;
+    letter-spacing: 0.01em; cursor: pointer; position: relative; overflow: hidden;
+    transition: transform .15s ease, background .15s ease;
+  }
+  button[type="submit"]:hover { background: var(--coral); }
+  button[type="submit"]:active { transform: scale(0.99); }
+  button[type="submit"]:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+  .spinner {
+    display: none; width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,0.3); border-top-color: var(--cream);
+    border-radius: 50%; animation: spin .7s linear infinite;
+    vertical-align: -3px; margin-right: 8px;
+  }
+  button.loading .spinner { display: inline-block; }
+  button.loading .label { opacity: 0.85; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .legal { margin-top: 14px; font-size: 11.5px; line-height: 1.5; color: var(--ink-soft); text-align: center; }
+  .legal a { color: var(--ink); }
+  .thanks { text-align: center; padding: 8px 4px 4px; animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .bowl { width: 92px; height: 92px; margin: 0 auto 18px; position: relative; }
+  .bowl svg { width: 100%; height: 100%; display: block; }
+  .thanks h2 {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: clamp(26px, 5vw, 32px); line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 12px;
+  }
+  .thanks h2 em { color: var(--coral); font-style: italic; font-weight: 600; }
+  .thanks p {
+    color: var(--ink-soft); font-size: 15px; line-height: 1.55;
+    max-width: 380px; margin: 0 auto 22px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--cream); border: 1px solid var(--line);
+    color: var(--ink-soft); font-size: 13px; font-weight: 500;
+  }
+  .pill .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--leaf); box-shadow: 0 0 0 4px rgba(47, 93, 58, 0.18);
+  }
+  .banner {
+    display: none;
+    background: rgba(184, 50, 20, 0.08);
+    color: var(--error);
+    border: 1px solid rgba(184, 50, 20, 0.25);
+    padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 4px;
+  }
+  .banner.show { display: block; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <main class="card" role="main">
+
+      <section id="form-state">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div class="name">Honi <span>Poke</span></div>
+        </div>
+
+        <div class="eyebrow">£1 Bowl Voucher</div>
+        <h1>Get your <em>first bowl</em> for a quid.</h1>
+        <p class="lede">Drop your details below. We'll send a one-time code to your inbox — redeem it on any signature bowl, in any store.</p>
+
+        <div class="banner" id="banner" role="alert"></div>
+
+        <form id="signup" novalidate>
+          <div class="row two">
+            <div class="field">
+              <label for="firstName">First name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="firstName" name="firstName" autocomplete="given-name" required maxlength="60" />
+              <div class="err" id="firstName-err" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="lastName">Last name <span class="opt">(optional)</span></label>
+              <input type="text" id="lastName" name="lastName" autocomplete="family-name" maxlength="60" />
+              <div class="err" id="lastName-err" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of birth <span class="opt">(optional)</span></label>
+            <input type="date" id="dob" name="dob" autocomplete="bday" />
+            <div class="err" id="dob-err" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required inputmode="email" />
+            <div class="err" id="email-err" aria-live="polite"></div>
+          </div>
+
+          <label class="check" id="optin-wrap">
+            <input type="checkbox" id="optin" name="optin" required />
+            <span>Tick to get your £1 bowl voucher and sign up to our mailing list.<span class="req" aria-hidden="true"> *</span></span>
+          </label>
+          <div class="err" id="optin-err" aria-live="polite" style="margin-top:-8px"></div>
+
+          <button type="submit" id="submit-btn">
+            <span class="spinner" aria-hidden="true"></span><span class="label">Send me my voucher</span>
+          </button>
+        </form>
+
+        <p class="legal">By signing up you agree to our <a href="#">Privacy Policy</a>. One voucher per email. While codes last.</p>
+      </section>
+
+      <section id="thanks-state" class="hidden" aria-live="polite">
+        <div class="thanks">
+          <div class="bowl" aria-hidden="true">
+            <svg viewBox="0 0 92 92" fill="none">
+              <defs>
+                <radialGradient id="b" cx="0.5" cy="0.4" r="0.6">
+                  <stop offset="0%" stop-color="#FBF4E8"/>
+                  <stop offset="100%" stop-color="#F5E9D4"/>
+                </radialGradient>
+              </defs>
+              <path d="M10 44 Q46 88 82 44 Z" fill="#2A1810"/>
+              <ellipse cx="46" cy="44" rx="36" ry="9" fill="url(#b)"/>
+              <circle cx="32" cy="42" r="5" fill="#E8552A"/>
+              <circle cx="46" cy="40" r="6" fill="#F2B339"/>
+              <circle cx="58" cy="43" r="5" fill="#2F5D3A"/>
+              <circle cx="40" cy="46" r="3" fill="#2F5D3A"/>
+              <circle cx="54" cy="46" r="3" fill="#E8552A"/>
+              <path d="M30 28 Q34 22 30 16" stroke="#5C4438" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+              <path d="M46 24 Q50 18 46 12" stroke="#5C4438" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+              <path d="M62 28 Q66 22 62 16" stroke="#5C4438" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+            </svg>
+          </div>
+          <h2>Check your email for your <em>£1 poke bowl</em> code!</h2>
+          <p>Your voucher is on its way. Check your inbox in the next few minutes — and your spam folder, just in case.</p>
+          <div class="pill"><span class="dot"></span><span>Voucher sent</span></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+<script>
+  // ────────────────────────────────────────────────────────────────────
+  // PASTE YOUR APPS SCRIPT WEB APP URL HERE.
+  // It looks like: https://script.google.com/macros/s/AKfy...long.../exec
+  // ────────────────────────────────────────────────────────────────────
+  const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwbVxo3cDl_ZpJicVcCKrGQrXzstsvY6EgsjyiyZkCZZYfBBoRURUCoPnw7Rdr6Hzr1DQ/exec";
+
+  const form    = document.getElementById('signup');
+  const btn     = document.getElementById('submit-btn');
+  const banner  = document.getElementById('banner');
+  const formEl  = document.getElementById('form-state');
+  const thanks  = document.getElementById('thanks-state');
+
+  function showError(id, msg) {
+    const input = document.getElementById(id);
+    const err   = document.getElementById(id + '-err');
+    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (err) err.textContent = msg || '';
+  }
+
+  function clearAll() {
+    ['firstName','lastName','dob','email','optin'].forEach(f => showError(f, ''));
+    document.getElementById('optin-wrap').classList.remove('invalid');
+    banner.classList.remove('show');
+    banner.textContent = '';
+  }
+
+  function validate(data) {
+    let ok = true;
+    if (!data.firstName.trim()) { showError('firstName', 'Please enter your first name.'); ok = false; }
+    if (!data.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      showError('email', 'Please enter a valid email address.'); ok = false;
+    }
+    if (data.dob) {
+      const d = new Date(data.dob);
+      if (isNaN(d) || d > new Date()) { showError('dob', 'Please enter a valid date.'); ok = false; }
+    }
+    if (!data.optin) {
+      showError('optin', 'Please tick the box to receive your voucher.');
+      document.getElementById('optin-wrap').classList.add('invalid');
+      ok = false;
+    }
+    return ok;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearAll();
+
+    const data = {
+      firstName: form.firstName.value,
+      lastName:  form.lastName.value,
+      dob:       form.dob.value,
+      email:     form.email.value,
+      optin:     form.optin.checked,
+    };
+
+    if (!validate(data)) return;
+
+    btn.classList.add('loading');
+    btn.disabled = true;
+    btn.querySelector('.label').textContent = 'Sending…';
+
+    try {
+      if (!SUBMIT_URL) {
+        // demo mode if endpoint isn't set yet
+        await new Promise(r => setTimeout(r, 800));
+      } else {
+        // No Content-Type header → keeps the request "simple" so the
+        // browser doesn't fire a CORS preflight (Apps Script web apps
+        // can't answer preflights). Body is JSON sent as text/plain.
+        const res = await fetch(SUBMIT_URL, {
+          method: 'POST',
+          body: JSON.stringify(data),
+          redirect: 'follow',
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.ok === false) {
+          throw new Error(json.error || 'failed');
+        }
+      }
+
+      formEl.classList.add('hidden');
+      thanks.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      const msg = String(err.message || err);
+      if (msg === 'already-issued') {
+        banner.textContent = "Looks like this email has already claimed a voucher. Check your inbox for the original code.";
+      } else if (msg === 'out-of-stock') {
+        banner.textContent = "We've run out of vouchers for now — sorry! Follow us @honipoke for the next drop.";
+      } else if (msg === 'invalid-email') {
+        banner.textContent = "That email looks off. Mind double-checking it?";
+      } else {
+        banner.textContent = "Something went wrong. Please try again in a moment.";
+      }
+      banner.classList.add('show');
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      btn.querySelector('.label').textContent = 'Send me my voucher';
+    }
+  });
+
+  ['firstName','email'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => showError(id, ''));
+  });
+  document.getElementById('optin').addEventListener('change', () => {
+    showError('optin', '');
+    document.getElementById('optin-wrap').classList.remove('invalid');
+  });
+</script>
+</body>
+</html>
